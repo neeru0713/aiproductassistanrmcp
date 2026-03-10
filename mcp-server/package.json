@@ -1,0 +1,16 @@
+{
+  "name": "ai-product-assistant-mcp-server",
+  "version": "1.0.0",
+  "description": "Model Context Protocol server for AI Product Assistant",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.3",
+    "dotenv": "^16.4.5",
+    "mongoose": "^8.9.5",
+    "zod": "^3.24.1"
+  }
+}
