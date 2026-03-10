@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import React,{ useEffect, useState } from "react";
 import ProductCard from "../components/ProductCard";
 import api from "../services/api";
 
 function Home() {
   const [products, setProducts] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
+  const [searchInput, setSearchInput] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -48,15 +49,27 @@ function Home() {
           models.
         </p>
 
-        <div className="mt-6">
+        <form
+          className="mt-6 flex w-full max-w-xl flex-col gap-3 sm:flex-row"
+          onSubmit={(event) => {
+            event.preventDefault();
+            setSearchTerm(searchInput.trim());
+          }}
+        >
           <input
             type="text"
             placeholder="Search products by name..."
-            value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
-            className="w-full max-w-xl rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-300 focus:border-emerald-300 focus:outline-none"
+            value={searchInput}
+            onChange={(event) => setSearchInput(event.target.value)}
+            className="w-full flex-1 rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-300 focus:border-emerald-300 focus:outline-none"
           />
-        </div>
+          <button
+            type="submit"
+            className="rounded-2xl bg-white/90 px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-white"
+          >
+            Search
+          </button>
+        </form>
       </div>
 
       {loading ? (
